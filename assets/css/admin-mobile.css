@@ -1,0 +1,90 @@
+/**
+ * Mobile-responsive admin styles.
+ *
+ * @package RestaurantManager
+ */
+
+@media (max-width: 768px) {
+	/* Bottom navigation bar for mobile */
+	.restaurant-manager-page {
+		padding-bottom: 80px;
+	}
+
+	.restaurant-manager-mobile-nav {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background: white;
+		border-top: 1px solid var(--rm-light-gray);
+		display: flex;
+		justify-content: space-around;
+		align-items: center;
+		height: 70px;
+		box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+		z-index: 999;
+	}
+
+	.restaurant-manager-mobile-nav a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		flex: 1;
+		height: 100%;
+		text-decoration: none;
+		color: var(--rm-text-light);
+		font-size: 12px;
+		transition: color 0.2s;
+		padding: 8px;
+	}
+
+	.restaurant-manager-mobile-nav a:hover,
+	.restaurant-manager-mobile-nav a.active {
+		color: var(--rm-primary-color);
+	}
+
+	.restaurant-manager-mobile-nav a svg {
+		width: 24px;
+		height: 24px;
+		margin-bottom: 4px;
+	}
+
+	/* Ensure touch targets are 44x44px minimum */
+	.restaurant-manager-mobile-nav a {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	/* Form adjustments for mobile */
+	.restaurant-manager-form {
+		padding: 16px;
+	}
+
+	.form-group input,
+	.form-group textarea,
+	.form-group select {
+		font-size: 16px;
+	}
+
+	/* Better spacing for mobile */
+	.form-section {
+		margin-bottom: 24px;
+	}
+
+	.form-group {
+		margin-bottom: 14px;
+	}
+}
+
+/* Safe area insets for notched phones */
+@supports (padding: max(0px)) {
+	.restaurant-manager-mobile-nav {
+		padding-bottom: max(0px, env(safe-area-inset-bottom));
+	}
+
+	.restaurant-manager-page {
+		padding-left: max(12px, env(safe-area-inset-left));
+		padding-right: max(12px, env(safe-area-inset-right));
+	}
+}
